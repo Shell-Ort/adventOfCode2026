@@ -1,3 +1,5 @@
+using StatsBase: countmap
+
 function main()
     input = parse.(Int,readlines("./day1/input.txt"))
     d = countmap(input)
