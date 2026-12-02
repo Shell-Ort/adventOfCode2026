@@ -10,13 +10,8 @@ function main()
     end
     act = 'r'
     res = big(0)
-
-    aux = ""
-    for c = base[1] * base[end:-1:2]
-        aux *= repeat(c,count(c,input))
-    end
-    input = aux
-
+    
+    input = prod(repeat(c,count(c,input)) for c = base[1] * base[end:-1:2])
     for c = input 
         res += d[act][c]
         act = c
