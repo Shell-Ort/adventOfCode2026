@@ -12,7 +12,7 @@ function main()
         idxI = findall(==('#'),@view input[i+1:end,j])
         isempty(idxI) && continue
 
-        sol += count(==('#'),input[i+x,j+x] for x = intersect(idxI,idxJ))
+        sol += count(==('#'),input[i+x,j+x] for x = idxI ∩ idxJ)
     end
 
     println(sol)
