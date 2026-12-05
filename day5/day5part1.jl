@@ -20,7 +20,7 @@ const RULES = (
     r"\[bksp\]" => m -> (tipo=:bksp,),
 )
 
-function rec!(res::Set{Int}, buttons::Vector, act::Int=0, prof::Int=0; profMax::Int=3)
+function rec!(res::Set{Int}, buttons::Vector, act::Int=0, prof::Int=0; profMax::Int=3)::Nothing
     push!(res, act)
     prof >= profMax && return
 

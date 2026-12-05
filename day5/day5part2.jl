@@ -20,7 +20,7 @@ const RULES = (
     r"\[bksp\]" => m -> (tipo=:bksp,),
 )
 
-function rec!(res::Set{Int}, buttons::Vector, act::Int=0)
+function rec!(res::Set{Int}, buttons::Vector, act::Int=0)::Nothing
     act in res && return
     push!(res, act)
 
