@@ -17,10 +17,10 @@ const RULES = (
     r"\[\/(\d+)\]" => m -> (tipo=:divnum, num=parse(Int, m[1])),
     r"\[(\d+)->(\d+)\]" => m -> (tipo=:twonum, a=m[1], b=m[2]),
     r"\[oct\]" => m -> (tipo=:oct,),
-    r"\[bksp\]" => m -> (tipo=:bksp,),
+    r"\[bksp\]" => m -> (tipo=:divnum, num=10),
 )
 
-function rec!(res::Set{Int}, buttons::Vector, act::Int=0, prof::Int=0; profMax::Int=3)::Nothing
+function rec!(res::Set{Int}, buttons::Vector{Any}, act::Int=0, prof::Int=0; profMax::Int=3)::Nothing
     push!(res, act)
     prof >= profMax && return
 
@@ -36,8 +36,6 @@ function rec!(res::Set{Int}, buttons::Vector, act::Int=0, prof::Int=0; profMax::
             aux = parse(Int, replace(string(aux), b.a => b.b))
         elseif b.tipo == :oct
             aux = parse(Int, string(aux, base=8))
-        elseif b.tipo == :bksp
-            aux = aux < 10 ? 0 : parse(Int, string(aux)[begin:(end-1)])
         end
         rec!(res, buttons, aux, prof+1)
     end
